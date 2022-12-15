@@ -103,12 +103,22 @@ static int connect_to_authServer(const char *ip, int port, int *auth_fd)
 
 const std::string IntToString(int i)
 {
+#if __GNUC__ > 11 || \
+	(__GNUC__ == 11 && __GNUC_MINOR__ >= 1)
+	return dynamic_cast< std::ostringstream && >(( std::ostringstream() << std::dec << (i) ) ).str();
+#else
 	return dynamic_cast< std::ostringstream & >(( std::ostringstream() << std::dec << (i) ) ).str();
+#endif
 }
 
 const std::string IntToString(int i, int j)
 {
+#if __GNUC__ > 11 || \
+	(__GNUC__ == 11 && __GNUC_MINOR__ >= 1)
+	return dynamic_cast< std::ostringstream && >(( std::ostringstream() << std::dec << (i) << "." << (j)) ).str();
+#else
 	return dynamic_cast< std::ostringstream & >(( std::ostringstream() << std::dec << (i) << "." << (j)) ).str();
+#endif
 }
 
 const std::string GenerateUUID(void)
