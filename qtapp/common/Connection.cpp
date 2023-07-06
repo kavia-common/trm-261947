@@ -238,7 +238,7 @@ QByteArray & Connection::WaitPayloadState::read(QAbstractSocket &socket, QByteAr
 	Assert(readBuffer.size() == (getDataLength() + Header::kHeaderLength));
 
 	for (int i = Header::kHeaderLength; i < readBuffer.count(); i++) {
-		printf("%C", readBuffer.constData()[i]);
+		printf("%02X", readBuffer.constData()[i]);
 	}
 	printf("\r\n");
 

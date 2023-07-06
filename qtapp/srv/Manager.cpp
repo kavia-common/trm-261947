@@ -738,7 +738,7 @@ NotifyTunerStatesUpdate Manager::getTunerStatesUpdate(void)
     return notifyTunerStatesUpdate;
 }
 
-void Manager::onCancelLiveResponse(const CancelLiveResponse response, const ReserveTuner request, const std::string parentId)
+void Manager::onCancelLiveResponse(const CancelLiveResponse& response, const ReserveTuner request, const std::string parentId)
 {
 	/* regardless cancellation success or failure, it is last change to grant record token */
 	Log() << "Manager::onCancelLiveResponse from client  "

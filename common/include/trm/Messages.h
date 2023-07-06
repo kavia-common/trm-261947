@@ -2121,7 +2121,7 @@ public:
 		return clientIP;
 	}
 
-	const uint64_t getEventTimeStamp(void) const
+	uint64_t getEventTimeStamp(void) const
 	{
 		return timeStamp;
 	}

@@ -114,9 +114,9 @@ private:
 	 * |'T'R'M'S|'t'y'p'e|-'i'd'-|'p'l'e'n|
 	 */
 	static const char 	kProtocol[4];
-	MessageType 		type;
-	uint32_t 			clientId;
-	uint32_t 			payloadLength;
+	MessageType 		type = MessageType::Unknown;
+	uint32_t 			clientId =0;
+	uint32_t 			payloadLength =0;
 
 public:
 };
