@@ -196,7 +196,7 @@ signals:
 
 public slots:
 	void onReservationReleased(uint32_t, Activity, std::string, std::string);
-	void onCancelLiveResponse(CancelLiveResponse, ReserveTuner, const std::string);
+	void onCancelLiveResponse(const CancelLiveResponse&, ReserveTuner, const std::string);
 	void onNotifyTunerStatesUpdate(NotifyTunerStatesUpdate);
 	void onReservationUpdated(void);
 	void onTimerDeleted(void *);
