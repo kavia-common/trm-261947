@@ -46,9 +46,9 @@
 #include <QSettings>
 #include "safec_lib.h"
 #include "rfcapi.h"
+#include "rdkconfig.h"
 
 #define DYNAMIC_PASSCODE_UTILITY "/usr/bin/rdkssacli"
-#define STATIC_PASSCODE_UTILITY "/usr/bin/GetConfigFile"
 #define DYNAMIC_PASSCODE_ARG   "\"{STOR=GET,SRC=kquhqtoczcbx,DST=/dev/stdout}\""
 #define STATIC_PASSCODE_ARG_FILE "/tmp/.cfgStaticxpki"
 
@@ -294,6 +294,8 @@ static bool selectPk12KeyAndPass (std::string dynKeyFilePath, std::string static
 		std::string &outputKeyFilePath, std::string &pass)
 {
     bool eRet = true;
+    uint8_t *credBuf = NULL;
+    size_t credSize;
     if (!(access(dynKeyFilePath.c_str(), F_OK) == 0)) {
         //dynamic pk12 certificate not exists
         printf("\n%s:%d dynamic pk12 certificate:%s not exists. Pass key wont be generated\n", __FUNCTION__, __LINE__, dynKeyFilePath.c_str());
@@ -335,28 +337,20 @@ static bool selectPk12KeyAndPass (std::string dynKeyFilePath, std::string static
         eRet = false;
         return eRet;
     }
-    if (!(access(STATIC_PASSCODE_UTILITY, F_OK) == 0)) {
-        //static pk12 pass key generator exists
-        printf("\n%s:%d static pk12 pass key generator not exists\n", __FUNCTION__, __LINE__);
+
+    pass="";
+    if(rdkconfig_get(&credBuf, &credSize, "/tmp/.cfgStaticxpki") == RDKCONFIG_FAIL) {
+        printf("\n%s:%d Fail to extract cfgStaticxpki cred\n", __FUNCTION__, __LINE__);
         eRet = false;
         return eRet;
     }
-
-    pass="";
-    std::string command = STATIC_PASSCODE_UTILITY;
-    command.append (" ");
-    command.append (STATIC_PASSCODE_ARG_FILE);
-    executeCommand (command, pass);
-    if (!(access(STATIC_PASSCODE_ARG_FILE, F_OK) == 0)) {
-        printf("\n%s:%d static config file generation failed\n", __FUNCTION__, __LINE__);
+  
+    pass=reinterpret_cast<char*>(credBuf);
+  
+    if (rdkconfig_free(&credBuf, credSize) == RDKCONFIG_FAIL) {
         eRet = false;
         return eRet;
     }
-
-    pass="";
-    command = "cat ";
-    command.append (STATIC_PASSCODE_ARG_FILE);
-    executeCommand (command, pass);
     //Remove new line if present in the password
     pass.erase(std::remove(pass.begin(), pass.end(), '\n'), pass.end());
 

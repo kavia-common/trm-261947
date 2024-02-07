@@ -48,7 +48,7 @@ LIBS += -L../../rdklogger/build/lib/
 LIBS += -L${RDK_FSROOT_PATH}/usr/lib
 }
 LIBS += -lrdkloggers -llog4c
-LIBS += -lrfcapi
+LIBS += -lrfcapi -lsecure_wrapper -lrdkconfig
 
 contains(DEFINES, USE_SAFEC_API) {
 CONFIG += link_pkgconfig
